@@ -1,0 +1,62 @@
+{
+  "about": "How Ordi reads the BSV price and converts amounts. Taken from the app's AgentPrice (1sat-wallet-mobile #329); vectors/money.json is generated from it and both implementations must reproduce it.",
+  "source": "WhatsOnChain exchange rate, the wallet's own cached rate",
+  "currency": "USD",
+  "satsPerBsv": "100000000",
+  "units": {
+    "sats": ["sats", "sat", "satoshi", "satoshis"],
+    "BSV": ["bsv"],
+    "USD": ["usd", "$", "dollar", "dollars", "us dollars"]
+  },
+  "unitMatching": "Trim spaces and tabs, lowercase, then match one of the names above.",
+  "amounts": "Digits with at most one decimal point and at least one digit; nothing else (no signs, commas, exponents or non-ASCII digits). Spaces and tabs around it are ignored. A leading \"-\" is refused as negative.",
+  "rules": {
+    "noFloatingPoint": "Sats are integers (BigInt in TS, Int64 in Swift). The rate, BSV and USD amounts are exact decimals and cross every boundary as decimal strings.",
+    "satsWhole": "Sats must be whole: a fraction is refused (sats not whole).",
+    "bsvToSats": "Exact: BSV x 100,000,000. More than 8 significant decimal places is refused.",
+    "usdToSats": "USD x 100,000,000 / rate, rounded half away from zero to a whole sat; roundedToSat is true when that rounding changed it.",
+    "satsToUsd": "Exact: sats x rate / 100,000,000. Shown rounded half away from zero to cents.",
+    "maxSats": "9223372036854775807 (Int64 max); more is refused as too large.",
+    "withoutRate": "Sats and BSV convert without a rate and carry no USD; USD needs one."
+  },
+  "display": {
+    "usd": "$ then the amount rounded half away from zero to 2 places, \",\" between thousands: $1,234.57",
+    "bsv": "Rounded to at most 8 places, trailing zeros dropped, \",\" between thousands: 0.00000001, 21,000,000",
+    "sats": "Whole, \",\" between thousands: 25,000",
+    "exact": "Plain decimal, no exponent, no trailing zeros: 0.0000005231, 1098510000",
+    "dates": "ISO 8601 UTC to the second: 2025-12-09T17:00:00Z",
+    "age": "under 90 s: \"just now\"; under 90 min: \"N min ago\"; under 48 h: \"N h ago\"; else \"N days ago\" (whole units, rounded down)"
+  },
+  "staleAfterSeconds": 900,
+  "failures": {
+    "price unavailable": "Price unavailable: the wallet has no BSV exchange rate yet. Don't state or estimate a price; tell the user it's unavailable right now.",
+    "not a number": "\"{{TEXT}}\" is not an amount. Give digits with an optional decimal point, as a string, such as \"1000\" or \"0.5\", with no commas, signs or symbols.",
+    "negative": "Amounts can't be negative.",
+    "sats not whole": "\"{{TEXT}}\" sats is not a whole number. A satoshi can't be divided; give whole sats, or the amount in BSV.",
+    "more than 8 BSV decimals": "\"{{TEXT}}\" BSV has more than 8 decimal places. 0.00000001 BSV (1 sat) is the smallest amount.",
+    "too large": "\"{{TEXT}}\" is too large to convert.",
+    "unknown unit": "\"{{TEXT}}\" is not a unit this converts. Use sats, BSV or USD."
+  },
+  "contextLine": {
+    "about": "Added after every user message sent to the model.",
+    "withPrice": "[Wallet context, added by the app] BSV price: 1 BSV = {{USD}} USD (exact rate {{EXACT}}), the wallet's exchange rate, fetched {{FETCHED}} ({{AGE}}).",
+    "stale": " It is older than 15 minutes, so say when it is from when you quote it.",
+    "useTool": " Use bsv_price for any conversion between sats, BSV and USD; don't do the math yourself.",
+    "unavailable": "[Wallet context, added by the app] BSV price: unavailable. The wallet has no exchange rate right now. Don't state or estimate a price or a dollar value; say the price is unavailable.",
+    "testnet": " This account is on testnet: its coins have no dollar value.",
+    "joiner": "The user's text, a blank line, then the context line."
+  },
+  "toolAnswer": {
+    "about": "What bsv_price answers. A refusal starts with \"Not converted: \" and the failure text.",
+    "price": "1 BSV = {{USD}} USD (exact {{EXACT}}), fetched {{FETCHED}} ({{AGE}}){{STALE}}.",
+    "staleSuffix": ", older than 15 minutes",
+    "unavailable": "BSV price: unavailable. The wallet has no exchange rate right now, so there is no USD value; don't estimate one.",
+    "amountHeader": "Amount given in {{UNIT}}:",
+    "sats": "- sats: {{SATS}}",
+    "roundedNote": " (rounded to the nearest whole satoshi)",
+    "bsv": "- BSV: {{BSV}} (exact {{BSV_EXACT}})",
+    "usd": "- USD: {{USD}} (exact {{USD_EXACT}})",
+    "usdUnavailable": "- USD: unavailable (no exchange rate)",
+    "refusedPrefix": "Not converted: "
+  }
+}

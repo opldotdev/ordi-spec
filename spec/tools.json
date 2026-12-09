@@ -1,0 +1,269 @@
+{
+  "about": "The direct tools, in the order the app registers them each turn (Code Mode first, then drafts, then wallet tools, then the price). gate: when the tool is registered (always, or accountData: only with \"Share balances and assets\"). needsApproval: the person reviews and confirms each call; no allowance covers it.",
+  "order": [
+    "wallet_search",
+    "wallet_run",
+    "write_inscription",
+    "get_receive_address",
+    "send_bsv",
+    "send_ordinal",
+    "send_token",
+    "inscribe_draft",
+    "bsv_price"
+  ],
+  "tools": [
+    {
+      "name": "wallet_search",
+      "gate": "always",
+      "needsApproval": false,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Find what wallet_run can call, by keyword (for example \"deposit\", \"transaction\", \"google maps reviews\"): the wallet and chain methods with their signatures and, when web tools are on, matching tools from the web tool catalog with their ids, method, price and example parameters for tools.call. An empty query lists every method.",
+      "parameters": {
+        "type": "object",
+        "title": "WalletSearch",
+        "description": "What to look for.",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "A few keywords."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "wallet_run",
+      "gate": "always",
+      "needsApproval": false,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Run JavaScript that reads this wallet and the chain and, when web tools are on, uses the web tool catalog, and get back what it returns. Write one async arrow function, plain JavaScript with no TypeScript. Methods (use wallet_search for their signatures): {{METHODS}}. Each returns a promise. Chain as many calls as the answer needs in one run, filter and combine in the code, and return only what you need. It cannot send, sign or inscribe and has no network of its own; web.search, web.read and tools.call are paid from the AI credit. A method that fails throws an Error whose message says why: read it, fix the call and run again rather than guessing. Examples: async () => { const a = await wallet.activity({ unconfirmedOnly: true }); return a.rows.map(r => r.txid); } and, with web tools, async () => { const s = await web.search(\"bsv block reward\"); return s.data; }",
+      "slots": {
+        "METHODS": "the names of the catalog methods on this platform, in catalog order, joined by \", \""
+      },
+      "parameters": {
+        "type": "object",
+        "title": "WalletRun",
+        "description": "The code to run.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A JavaScript async arrow function."
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "write_inscription",
+      "gate": "always",
+      "needsApproval": false,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Save a complete, self-contained HTML document as the current draft inscription and show it to the user in a live preview. Call it every time you create or change the page, always with the whole document. It does not inscribe anything; the user decides that.",
+      "parameters": {
+        "type": "object",
+        "title": "WriteInscription",
+        "description": "The page to save as the current draft.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "A short title for the page, a few words."
+          },
+          "summary": {
+            "type": "string",
+            "description": "One sentence on what the page does."
+          },
+          "html": {
+            "type": "string",
+            "description": "The complete HTML document, from <!doctype html> to </html>."
+          }
+        },
+        "required": [
+          "title",
+          "summary",
+          "html"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_receive_address",
+      "gate": "accountData",
+      "needsApproval": false,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Read the address this wallet account receives BSV at, the one Receive shows.",
+      "parameters": {
+        "type": "object",
+        "title": "GetReceiveAddress",
+        "description": "No arguments.",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_bsv",
+      "gate": "always",
+      "needsApproval": true,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Ask to send BSV from this wallet account. The person sees what, to whom and how much, and approves or declines; nothing is sent without their approval. Waits for their answer.",
+      "parameters": {
+        "type": "object",
+        "title": "SendBSV",
+        "description": "The payment to ask for.",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "A paymail, a Bitcoin SV address, an identity key or a @name@domain handle."
+          },
+          "sats": {
+            "type": "integer",
+            "description": "How much, in whole sats (100,000,000 sats = 1 BSV)."
+          }
+        },
+        "required": [
+          "to",
+          "sats"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_ordinal",
+      "gate": "always",
+      "needsApproval": true,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Ask to send one of this account's ordinals. The person approves or declines; nothing is sent without their approval. Waits for their answer.",
+      "parameters": {
+        "type": "object",
+        "title": "SendOrdinal",
+        "description": "The ordinal to send and where.",
+        "properties": {
+          "outpoint": {
+            "type": "string",
+            "description": "The ordinal's id from wallet.assets in wallet_run (txid_vout)."
+          },
+          "to": {
+            "type": "string",
+            "description": "A paymail or a Bitcoin SV address."
+          }
+        },
+        "required": [
+          "outpoint",
+          "to"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "send_token",
+      "gate": "always",
+      "needsApproval": true,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Ask to send BSV-21 tokens from this account. The person approves or declines; nothing is sent without their approval. Waits for their answer.",
+      "parameters": {
+        "type": "object",
+        "title": "SendToken",
+        "description": "The tokens to send and where.",
+        "properties": {
+          "tokenId": {
+            "type": "string",
+            "description": "The token's id from wallet.assets in wallet_run (txid_vout)."
+          },
+          "amount": {
+            "type": "string",
+            "description": "How many, as wallet.assets shows amounts, for example \"12.5\"."
+          },
+          "to": {
+            "type": "string",
+            "description": "A paymail or a Bitcoin SV address."
+          }
+        },
+        "required": [
+          "tokenId",
+          "amount",
+          "to"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inscribe_draft",
+      "gate": "always",
+      "needsApproval": true,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Ask to inscribe the newest draft page on chain from this account. Only the newest version can be inscribed. The person approves or declines; nothing is inscribed without their approval. Waits for their answer.",
+      "parameters": {
+        "type": "object",
+        "title": "InscribeDraft",
+        "description": "The draft to inscribe.",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The draft's version number, from write_inscription's answer."
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "bsv_price",
+      "gate": "always",
+      "needsApproval": false,
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "description": "Read the current BSV price in US dollars, with when the wallet fetched it, and convert an amount exactly between sats, BSV and USD. Call it whenever you state a price or a dollar value, or convert any amount; never work a price or a conversion out yourself.",
+      "parameters": {
+        "type": "object",
+        "title": "BSVPrice",
+        "description": "Leave both out to read the price only.",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "The amount to convert, as a string of digits with an optional decimal point, such as \"1000\" or \"0.25\". No commas, signs or symbols."
+          },
+          "unit": {
+            "type": "string",
+            "description": "The unit amount is in: sats, BSV or USD."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

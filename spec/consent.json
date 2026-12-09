@@ -1,0 +1,88 @@
+{
+  "about": "What the person reads before Ordi is on, and when it pays. consentVersion is stored with each host's consent; a new version asks again. Slots in {{...}} are filled by each side.",
+  "consentVersion": 4,
+  "enable": {
+    "title": "Turn on Ordi",
+    "enable": "Enable",
+    "notNow": "Not now",
+    "detailsLabel": "What is sent, in full",
+    "ios": {
+      "about": "The app's three lines (AgentEnableText). RECEIVER is the provider's name and, when known, its host in brackets.",
+      "gateway": [
+        "Ordi is an AI assistant for this wallet. Your messages go to {{RECEIVER}}, which passes them to the AI model. Your wallet's private keys and recovery phrase never leave this device.",
+        "Balances and assets are shared only if you turn that on in {{SETTINGS_PATH}}. Sends and inscriptions always ask you first.",
+        "Replies are paid in BSV, so the gateway sees the paying account's public identity key, also when the chat opens to read its credit. Each payment asks you first unless you set a monthly allowance."
+      ],
+      "ownKey": [
+        "Ordi is an AI assistant for this wallet. Your messages go to {{RECEIVER}}. Your wallet's private keys and recovery phrase never leave this device.",
+        "Balances and assets are shared only if you turn that on in {{SETTINGS_PATH}}. Sends and inscriptions always ask you first.",
+        "Replies are billed by {{PROVIDER}} to your API key, which is sent to {{RECEIVER}} to sign you in."
+      ]
+    },
+    "web": {
+      "about": "The website's Enable screen (plan section 11): three lines, then the monthly limit select, then Enable and Not now. The limit is written with the first payment.",
+      "gateway": [
+        "Ordi is an AI assistant for this wallet. Your messages go to Ordi's AI service. Your keys never leave this browser.",
+        "Balances and assets are shared only if you turn that on. Sends always ask you first.",
+        "Replies are paid from this wallet in sats, without asking, up to a monthly limit."
+      ],
+      "limitLabel": "Monthly limit",
+      "limitSentence": "Up to {{LIMIT}} a month is paid without asking. Change it any time in {{SETTINGS_PATH}}."
+    }
+  },
+  "limit": {
+    "about": "The monthly spending limit for paying the gateway without asking. The web Enable select opens on defaultSats; the presets are the app's.",
+    "defaultSats": 10000000,
+    "presetsSats": [100000, 500000, 1000000, 5000000, 10000000],
+    "otherAmount": "Other amount…",
+    "warnAtPercent": 80
+  },
+  "info": {
+    "footer": "AI can be wrong. Chats stay on this device.",
+    "footerLabel": "What is shared",
+    "sharedOn": "What you type goes to {{RECEIVER}}. Your keys never are. Your balance, assets and activity are.",
+    "sharedOff": "What you type goes to {{RECEIVER}}. Your keys and balances never are.",
+    "webFooterInfo": "What you type goes to Ordi's AI service. Your keys never do.",
+    "estimate": "The most this reply could cost. You pay only for what it uses."
+  },
+  "notice": {
+    "about": "The full notice behind the info icon (the app's AgentConsentText). Change the gateway paragraphs only with a new reading of the gateway's code, and bump consentVersion when what is sent, or to whom, changes.",
+    "titleAsk": "Turn on the AI Agent?",
+    "titleReadOnly": "What Is Sent",
+    "upstreams": "OpenRouter, Vercel AI Gateway, Cloudflare or OpenCode",
+    "intro": "The agent is an optional AI assistant that helps you with this wallet and writes HTML pages for you to inscribe.",
+    "sent": "Your messages to the agent, the pages it drafts, and what it reads to answer you: this app's settings, never keys, recovery phrases or API keys, and transactions it looks up. Only if you turn them on: the list of inscriptions this account holds (\"Share my inscriptions\"), and this account's balance, assets, activity, deposit status, health check results and receive address, and for an imported account the addresses of its imported keys with what each still holds that is not migrated yet (\"Share balances and assets\").",
+    "gateway": [
+      { "title": "What is sent", "body": "{{SENT}} They are sent to {{RECEIVER}}, which passes them on to the service that runs the model you pick ({{UPSTREAMS}}). That service's own policies apply to what it receives. Your recovery phrase and private keys are never sent." },
+      { "title": "What the gateway keeps", "body": "For each request the gateway keeps a record tied to this account's public identity key: the model and provider, token counts, cost, sats charged, how long it took, any error, and when. Its records do not include the text of your messages or of the replies." },
+      { "title": "How you are identified", "body": "The gateway knows this account by its public identity key, and your payments to it are public Bitcoin transactions." },
+      { "title": "Web tools", "body": "The agent can also search a catalog of web tools (web search, maps and reviews, public profiles, page scraping) and run one to answer you. What it sends a tool, such as a search or a web address, goes through the gateway and its tool service to the company that runs that tool, and their own policies apply. The tool service also receives this account's public identity key with each call. The gateway keeps the same kind of record for each call as for a reply, naming the tool." },
+      { "title": "What it costs", "body": "AI replies and web tool calls are paid in BSV to the gateway: by default a chat on a mainnet account that holds BSV from that account, and a chat on a testnet account or on a mainnet account that holds nothing from the payment account chosen in Settings > AI Agent. You can choose there which account pays for each wallet's chats. The gateway then knows the chat by the paying account's public identity key. The app asks you to approve each payment and shows the exact amount first, unless you give the gateway a monthly allowance, which you can see and revoke in Settings > Spending Authorizations. Unused credit stays on your gateway balance." }
+    ],
+    "ownKey": [
+      { "title": "What is sent", "body": "{{SENT}} They are sent to {{RECEIVER}} with your API key. Its own policies apply to what it receives. Your recovery phrase and private keys are never sent." },
+      { "title": "How you are identified", "body": "{{PROVIDER}} knows you by your API key." },
+      { "title": "What it costs", "body": "Replies are billed by {{PROVIDER}} to your API key. This app adds no charge and makes no payment." }
+    ],
+    "customServer": { "title": "A server you chose", "body": "This is a server you chose. The app cannot tell you who runs it or what it keeps." },
+    "closing": [
+      { "title": "Looking things up", "body": "To answer you, the agent can look up transactions and chain data on this wallet's own 1Sat servers. Those lookups send the transaction or inscription it asks about, never your messages." },
+      { "title": "Sending and inscribing", "body": "The agent can ask to send coins, ordinals or tokens, or to inscribe a page, from this account. Nothing moves until you approve it on a sheet that shows what, to whom and how much, and confirm with {{CONFIRM_WITH}}. No allowance covers these." },
+      { "title": "AI output", "body": "Replies and pages are generated by AI and can be wrong. Check a page before you inscribe it: an inscription is public and permanent." },
+      { "title": null, "body": "You can turn the agent off at any time in Settings." }
+    ]
+  },
+  "payment": {
+    "about": "The only payment dialog: shown when a payment would pass the monthly limit (plan section 11, Over the limit).",
+    "title": "Monthly limit reached",
+    "body": "You've used {{SPENT}} of your {{LIMIT}} this month. This reply needs {{AMOUNT}}.",
+    "raise": "Raise limit to {{NEW_LIMIT}}",
+    "payOnce": "Pay this once",
+    "notNow": "Not now",
+    "notPaid": "Not paid. Nothing was charged.",
+    "retry": "Retry",
+    "raiseSavedNote": "A raised limit is saved only when the payment goes through.",
+    "notEnough": "Not enough in this wallet for this reply. It has {{HAS}} and this needs {{NEEDS}}.",
+    "receive": "Receive"
+  }
+}

@@ -1,0 +1,706 @@
+[
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "cd5e6fb0d42bdac1f6a71567deffb24bc578d92a0ccb6c9fb754d6485354ac2c",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "dc07cca787abb62c789ce8e349715a4a5aa631ee23dbd73b12b56784f5e8f002",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "0caa6ac6febe976436d23135ada04354c6ae32b0439408bdd35969c42d2cc39d",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "42ae3bc47324ef9a7001eec81e2af9252fd82132a825bbd7670aceacfe92038b",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "49dbd491df10a77223b56170be875c36dd84c946ba98f6338ce9f7a4df0441b6",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "4d6c6f44b67fa54583435dfc06443bd1ec8bc152c91b5a20fb7d70954c971d0e",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "6cb96bb8c82f74110ae0c40253b3a9eab3fdafe4d4deba9483481331547695bc",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "67a8cf7b3a211e48fb4951b868a97850090d6438f79d5b7a00a2337a01f4a981",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "70293efcc68c8b66800a350076449835be598fa2f8d42464f7b16c5a0d1f5832",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "530634c518a50aeeefa99a5129ab570bea526565380ac0ae79f5ba322ae91f45",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "20e0bf54af2136af1fb598ae31ef30b3bfb6a3dd3f93fc477dfdac09f25c4c3e",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "6581a70165965a95e2b79cbd3989e3e2818a984a49f39353d9c1a9fa9abc1cef",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "efac4b2e3dbd158cc76f7c99ba4b830455abd72e83728935f997185562e65c24",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "25a87f00c7e102a67001e08dc7afc9f272563ffb5ca738a246e108bef6cc7fa0",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "a5f780ab8361e1ab8f529a7e9a0ed9c09b50cf3b9f0f1e452af5a44c3440c9cc",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "d9666054ce8d2e94e9a3a0d18dd7b4e35a51593893539100a503fc9005107c8b",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "38917eda1d7124afa825e37d2601592041766f5d90e37fb6a788be4f5a19b923",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "d4de8a2ca17d0ce64f2ef0780d4e3218abb015b3641eb0eec763138b00b53dc2",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "18847e813de61f31fb40e51817ad3e9a0fd1dc5d910cd8dc772b060559343d28",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "64569d1a772d439e5ba296052f790721383219a26bd533e208d7871f1f1f4468",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "a12802303ea566678c58e7b18c8f219701a7e52d28d5fff60030b6ec994dcb22",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "034acb6f2b8e2a76b1fccdb8dfb93f0527bc8ee85bd00160cc4f2d06e5db6b27",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "ac529695d0e4efa9f098c540e76293d4d5fb12139bf8bd39511d40ad7f7793fc",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "6e6982e8a277c6986a26feed184828824c183a5c395b7b2258b37963cda939e4",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "86c81a55db39b37624fa7f11fc34ddf7a913fdf3dfb9f49cd8877298fd8a5673",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "8b6f39ac2038c90e2fe2b263103fee08c514fbb4f1d665e3906803ecf9905117",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "8692d88207a0d47506078bd06d14cfbed63312c785c095ccf29b7e655153d502",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "4e140e382b5c4aa026421752f83835c8403b98efc5902c69bf3a94c6194ae5b0",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "d0ebe12ad32be4dfec92b06a333fcc680172e8ce667f86f546e83669eece7219",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "d1b35d25ff6f90a750f9f66e9d84eef5071757fa77f70c2eb1d054d9105448a3",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "8e025e5e81a34bf9fa62edeb2baa404603024200e401eaa1aecdf3d3efbd7ecc",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "main",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "b3b29b0e063fc245b05cd5621db9e413ad8d728f63e39158da19946b20e8c553",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "2345903458fd220e852bbcf9c55e274bd95dd14283caa8f1a54cf9057d9c9e63",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "44aa60e227f941ac44950c8df46c3063c3c8860b81f0f07e74e8864de8eae219",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "425b4506be2837fd7571c0297637eec41eeea901e9188e106f3e59f90dffd760",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "6681d8180dea033eedbb174c2870faa20c251cdccbb2129812a54e3242602940",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "6b6a4c7b57fe58b70958158816c445d52f839ae2f4408202bc71354a2783739d",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "b618dd80c20d8f38a6f4b42c7bd0ea084ca763c4884b273015fb1afa07990ec2",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "5cd26e031bbe25ada11e3ba8710b29c2d4f5a31d7b5c193d7652c778614117c3",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "29c8dd78e2a09c320f2116a79e699c999bb2e7afff808a00b5cbfd3358c2f1ed",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "0031e4d81ce88b3be741e213cba22fa18a0d2353e9580daa40d85448d2068cfb",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "f1fe8f8864838055ca481a5447bce99c7bf5e6bc1f0921dd682dec3bf05948ae",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "62e8a83e993819f4fa2b214bf4ba01f00fb48e1309180df8bf96efcd26bcde35",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "3e3a6711073e520e52540b7c37ec9ebbe362bc5628b94d2f773620231c69a32d",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "df231744fa0d1f3646416968c8d77ef76acf8e0e02b9775636199057fd97e274",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [],
+    "sha256": "c0cc8944139315d51144c7b390d0909a7690a53dc48aef426d60b01fbf94cd19",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "b1189df9d24332b4353770c833bf2bd51152209fb54b0a7d2927710681976952",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": false,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "bd1d81c15a03514b7d6908e6c9ab6c28dd20ef615f2940d69269ef4529141026",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "c1fbb6e4755da18fef23a111e6c01721195217971e0bbbe6945bf1db4391f044",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "9c50611d8e1d89068eb4249c920160eb8f258dd838fcf70433e1497fb42b54e1",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "aa3bae12b720a4479bce3b030bdbd78c7652cb1fdad9bc54e464fd79e5d0c06d",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "6f3f9dd849363ff27ccaaf221ef5a42c9d9b8fb75796844a92ed2b0d7da715f6",
+    "walletReads": false,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "1ff1b61d5467c272df6333329472f72d10294150a3082d6be5425d3eb21b99e6",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "305ffdfe7267ec9f8c2ebe244aaf397f3c32b7ec12760dfde6e6bc70c2b6bcbe",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "1a0fd52bebe02f64afbe9d4efcf902a67038c30b42358fb97d46ea0573100742",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "edab3ef58b7c7a1ecf1a797ba21688b0ff68ce3f94863868cc277d418754da05",
+    "walletReads": false,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "1362a317ce76408323c819564eecc1370adb3fb6ba5d865bc4d479bfa50b8124",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "523cac9e01bfdaefc32b51695cbe8d14c7120b0e39d0615afca218857c8e25e4",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "1a86ca3cad3df7dc0273247cb1a4dce31808e48c0b99f7329f10d62c885306d8",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "84fa1fad06e7163a4821b176856e9945f36648bd90bdbdd042e3c7972c347856",
+    "walletReads": true,
+    "webTools": false
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height",
+      "/1sat/chaintracks/tip"
+    ],
+    "sha256": "d941a744ccbc3291093de8e6d97f1da8e4154c4fc3424a3f95bed3cb9bdfdf8c",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [],
+    "sha256": "e32165bb77d119918fb53c7735255347e3b1f9177072da200723bdf543001a95",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/"
+    ],
+    "sha256": "727e64f850696691ed8575aa7a80e319e981aea1aae894c60657fcd1a5069ce4",
+    "walletReads": true,
+    "webTools": true
+  },
+  {
+    "chain": "test",
+    "inscriptionList": true,
+    "paths": [
+      "/1sat/ordfs/metadata/",
+      "/1sat/ordfs/image/",
+      "/1sat/chaintracks/height"
+    ],
+    "sha256": "8b631d9e0d7ed8f37a599507a446d50af21794932bfd987df58adb1e035312ea",
+    "walletReads": true,
+    "webTools": true
+  }
+]

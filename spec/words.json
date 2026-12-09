@@ -1,0 +1,155 @@
+{
+  "about": "Words both sides show in a chat: step titles while a step runs and the line it leaves when done, the reply's live rows, errors, the empty chat and its starters, and what a write tool tells the model. Slots in {{...}} are filled by each side. Amounts are written sats first, then dollars: \"25,000 sats ($0.0035)\".",
+  "steps": {
+    "running": {
+      "write_inscription": "Writing the page",
+      "get_receive_address": "Reading the receive address",
+      "wallet_search": "Looking up what it can check",
+      "wallet_run": "Working it out",
+      "bsv_price": "Reading the BSV price",
+      "send_bsv": "Asking to send BSV",
+      "send_ordinal": "Asking to send an ordinal",
+      "send_token": "Asking to send tokens",
+      "inscribe_draft": "Asking to inscribe"
+    },
+    "done": {
+      "about": "The app's AgentSession.resultLine: the line a finished step leaves, read from what the tool told the model.",
+      "write_inscription": {
+        "notSaved": "Not saved: the page has problems the agent is fixing.",
+        "saved": "Saved",
+        "warningOne": "Saved with 1 warning",
+        "warningMany": "Saved with {{COUNT}} warnings"
+      },
+      "get_receive_address": "Read the receive address",
+      "wallet_search": {
+        "web": "Found web tools",
+        "nothing": "Found nothing to check",
+        "found": "Found what it can check"
+      },
+      "wallet_run": {
+        "nothingRun": "Nothing to run",
+        "failed": "Couldn't finish the check",
+        "checked": "Checked",
+        "checkedList": "Checked {{LIST}}",
+        "checkedMore": "Checked {{FIRST}}, {{SECOND}} and more"
+      },
+      "bsv_price": {
+        "unavailable": "Price unavailable",
+        "refused": "Couldn't convert",
+        "converted": "Converted",
+        "read": "Read the BSV price"
+      },
+      "actions": {
+        "sent": "Sent",
+        "inscribed": "Inscribed",
+        "declined": "Declined",
+        "unknown": "Outcome unknown",
+        "failed": "Failed"
+      },
+      "stepFailed": "This step failed.",
+      "other": "Done"
+    },
+    "codeRunWords": {
+      "about": "What a code run read, in plain words, for its done line. A method not listed reads \"your wallet\".",
+      "wallet.settings": "settings",
+      "wallet.balance": "the balance",
+      "wallet.assets": "assets",
+      "wallet.inscriptions": "inscriptions",
+      "wallet.activity": "activity",
+      "wallet.deposits": "deposits",
+      "wallet.diagnose": "wallet health",
+      "wallet.tx": "a transaction",
+      "wallet.unmigrated": "the imported keys",
+      "chain.inscription": "an inscription",
+      "chain.height": "the latest block",
+      "ai.credit": "AI credit",
+      "ai.allowance": "the AI allowance",
+      "tools.search": "the web tool catalog",
+      "tools.describe": "the web tool catalog",
+      "tools.call": "the web",
+      "tools.result": "the web",
+      "web.search": "the web",
+      "web.read": "a web page"
+    },
+    "liveLines": {
+      "about": "While a code run works, one line per method call it makes (plan section 11).",
+      "wallet.balance": "Reading the balance…",
+      "price": "Reading the BSV price…",
+      "other": "Reading {{WORDS}}…"
+    }
+  },
+  "reply": {
+    "thinkingLive": "Thinking…",
+    "thinking": "Thinking",
+    "thoughtFor": "Thought for {{SECONDS}} s",
+    "writingPage": "Writing page…",
+    "writingPageSize": "Writing page… {{SIZE}}",
+    "paying": "Paying {{AMOUNT}}…",
+    "paid": "Paid {{AMOUNT}} for this reply",
+    "autoChose": "Auto chose {{MODEL}}",
+    "searchingWeb": "Searching the web: {{QUERY}}",
+    "searchedWeb": "Searched the web · {{COUNT}} sources · {{AMOUNT}}",
+    "footer": "{{MODEL_LINE}} · {{AMOUNT}} · AI-generated",
+    "monthLine": "This month: {{SPENT}} of {{LIMIT}} ({{SPENT_USD}} of {{LIMIT_USD}})",
+    "estimate": "Up to {{AMOUNT}} for this reply",
+    "finishedLive": "Reply finished. {{AMOUNT}}."
+  },
+  "errors": {
+    "lostStream": "Connection lost. Loading the reply…",
+    "locked": "The wallet locked. The reply loads when you unlock, at no extra cost.",
+    "serviceDown": "Ordi's AI service could not be reached. Nothing was charged.",
+    "paymentUnknown": "The payment may not have arrived. Retry sends the same request and never pays twice.",
+    "sendUnclear": "It may or may not have gone through. Check History before trying again.",
+    "testnet": "Ordi isn't available on testnet yet.",
+    "testnetOwnKey": "Ordi's built-in service needs a mainnet wallet. Add your own AI key in Settings."
+  },
+  "empty": {
+    "title": "What can Ordi do for you?",
+    "composerPlaceholder": "Message Ordi…",
+    "autoModel": "Auto",
+    "autoModelNote": "Ordi picks the best model for each message. Priced by the model it picks.",
+    "starters": {
+      "about": "The app's AgentChatScreen.starters: in this order, each kept only when its condition holds. At most four, each at most 80 characters. Tapping one fills the composer without sending.",
+      "list": [
+        {
+          "text": "Check my wallet's health and tell me if anything looks off",
+          "when": "walletReads"
+        },
+        {
+          "text": "What's the current block height, and when was that block mined?",
+          "when": "!walletReads"
+        },
+        {
+          "text": "Find today's top BSV news and sum it up in five lines",
+          "when": "webTools"
+        },
+        {
+          "text": "Send 1,000 sats to a friend",
+          "when": "always"
+        },
+        {
+          "text": "Make a page that shows the current block height, updating every minute",
+          "when": "always"
+        }
+      ]
+    }
+  },
+  "actions": {
+    "about": "What a send or inscribe tool tells the model (the app's AgentActionText).",
+    "declined": "The person declined. Nothing was sent. Do not try again unless they ask.",
+    "changed": "The request changed while you confirmed. Nothing was sent. Check it and approve again.",
+    "sent": "Sent. txid {{TXID}}",
+    "inscribed": "Inscribed. outpoint {{TXID}}_0",
+    "note": "\nNote: {{NOTE}}",
+    "failedNothingSent": "Failed: {{MESSAGE}} Nothing was sent.",
+    "failedMaybeSent": "Failed: {{MESSAGE}} It may still have gone out. Do not try again: tell the person to check this account's history first.",
+    "unknown": "Outcome unknown: it may or may not have gone through.{{TXID_PART}}{{NOTE_PART}} Do not try again. Tell the person to check this account's history before sending again.",
+    "review": {
+      "ask": "Ordi asks",
+      "review": "Review",
+      "decline": "Decline",
+      "cancel": "Cancel",
+      "confirmSend": "Confirm and send"
+    }
+  }
+}

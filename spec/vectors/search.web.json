@@ -1,0 +1,1268 @@
+[
+  {
+    "platform": "web",
+    "query": "",
+    "gates": "allOn",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale. Off: the person hasn't turned on Share balances and assets.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes. Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them. Off: the person hasn't turned on Share balances and assets.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed. Off: the person hasn't turned on Share balances and assets.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set. Off: the person hasn't turned on Share balances and assets.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "",
+    "gates": "webOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free. Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer. Off: web tools work only when the assistant runs on the AI gateway.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result. Off: web tools work only when the assistant runs on the AI gateway.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran. Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "",
+    "gates": "allOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale. Off: the person hasn't turned on Share balances and assets.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes. Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them. Off: the person hasn't turned on Share balances and assets.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed. Off: the person hasn't turned on Share balances and assets.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set. Off: the person hasn't turned on Share balances and assets.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free. Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer. Off: web tools work only when the assistant runs on the AI gateway.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result. Off: web tools work only when the assistant runs on the AI gateway.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran. Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "   ",
+    "gates": "allOn",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "   ",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale. Off: the person hasn't turned on Share balances and assets.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes. Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them. Off: the person hasn't turned on Share balances and assets.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed. Off: the person hasn't turned on Share balances and assets.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set. Off: the person hasn't turned on Share balances and assets.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "   ",
+    "gates": "webOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free. Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer. Off: web tools work only when the assistant runs on the AI gateway.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result. Off: web tools work only when the assistant runs on the AI gateway.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran. Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "   ",
+    "gates": "allOff",
+    "names": [
+      "wallet.settings",
+      "wallet.balance",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.activity",
+      "wallet.tx",
+      "chain.inscription",
+      "chain.height",
+      "ai.credit",
+      "ai.allowance",
+      "web.search",
+      "web.read",
+      "tools.search",
+      "tools.describe",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "wallet.settings: This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.balance: This account's cached BSV balance in sats. current is false when the snapshot is stale. Off: the person hasn't turned on Share balances and assets.\nwallet.assets: This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes. Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions: Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them. Off: the person hasn't turned on Share balances and assets.\nwallet.activity: This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed. Off: the person hasn't turned on Share balances and assets.\nwallet.tx: Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nchain.inscription: An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nchain.height: The chain's current block height, from the 1Sat indexer.\nai.credit: The assistant's last known prepaid credit on the AI gateway.\nai.allowance: The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set. Off: the person hasn't turned on Share balances and assets.\nweb.search: Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\nweb.read: Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee. Off: web tools work only when the assistant runs on the AI gateway.\ntools.search: Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free. Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe: One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer. Off: web tools work only when the assistant runs on the AI gateway.\ntools.call: Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result. Off: web tools work only when the assistant runs on the AI gateway.\ntools.result: The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran. Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "deposit",
+    "gates": "allOn",
+    "names": [
+      "wallet.tx"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "deposit",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.tx"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "deposit",
+    "gates": "webOff",
+    "names": [
+      "wallet.tx"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "deposit",
+    "gates": "allOff",
+    "names": [
+      "wallet.tx"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "transaction",
+    "gates": "allOn",
+    "names": [
+      "wallet.tx",
+      "wallet.activity"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed."
+  },
+  {
+    "platform": "web",
+    "query": "transaction",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "transaction",
+    "gates": "webOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed."
+  },
+  {
+    "platform": "web",
+    "query": "transaction",
+    "gates": "allOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "balance",
+    "gates": "allOn",
+    "names": [
+      "wallet.balance",
+      "ai.credit"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "balance",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.balance",
+      "ai.credit"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "balance",
+    "gates": "webOff",
+    "names": [
+      "wallet.balance",
+      "ai.credit"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "balance",
+    "gates": "allOff",
+    "names": [
+      "wallet.balance",
+      "ai.credit"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "google maps reviews",
+    "gates": "allOn",
+    "names": [
+      "tools.search",
+      "tools.call",
+      "tools.describe",
+      "tools.result"
+    ],
+    "text": "tools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "google maps reviews",
+    "gates": "sharingOff",
+    "names": [
+      "tools.search",
+      "tools.call",
+      "tools.describe",
+      "tools.result"
+    ],
+    "text": "tools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran."
+  },
+  {
+    "platform": "web",
+    "query": "google maps reviews",
+    "gates": "webOff",
+    "names": [
+      "tools.search",
+      "tools.call",
+      "tools.describe",
+      "tools.result"
+    ],
+    "text": "tools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "google maps reviews",
+    "gates": "allOff",
+    "names": [
+      "tools.search",
+      "tools.call",
+      "tools.describe",
+      "tools.result"
+    ],
+    "text": "tools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "web",
+    "gates": "allOn",
+    "names": [
+      "web.search",
+      "web.read",
+      "tools.describe",
+      "tools.search",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "web.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?\n\n--- TRUNCATED ---\nThe answer was about 651 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "web",
+    "gates": "sharingOff",
+    "names": [
+      "web.search",
+      "web.read",
+      "tools.describe",
+      "tools.search",
+      "tools.call",
+      "tools.result"
+    ],
+    "text": "web.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nweb.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?\n\n--- TRUNCATED ---\nThe answer was about 651 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "web",
+    "gates": "webOff",
+    "names": [
+      "web.search",
+      "web.read",
+      "tools.describe",
+      "tools.search",
+      "tools.call"
+    ],
+    "text": "web.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nweb.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid f\n\n--- TRUNCATED ---\nThe answer was about 761 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "web",
+    "gates": "allOff",
+    "names": [
+      "web.search",
+      "web.read",
+      "tools.describe",
+      "tools.search",
+      "tools.call"
+    ],
+    "text": "web.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nweb.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid f\n\n--- TRUNCATED ---\nThe answer was about 761 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "history pending",
+    "gates": "allOn",
+    "names": [
+      "wallet.activity",
+      "tools.result",
+      "tools.call",
+      "ai.allowance"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\nai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set."
+  },
+  {
+    "platform": "web",
+    "query": "history pending",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.activity",
+      "tools.result",
+      "tools.call",
+      "ai.allowance"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\nai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "history pending",
+    "gates": "webOff",
+    "names": [
+      "wallet.activity",
+      "tools.result",
+      "tools.call",
+      "ai.allowance"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set."
+  },
+  {
+    "platform": "web",
+    "query": "history pending",
+    "gates": "allOff",
+    "names": [
+      "wallet.activity",
+      "tools.result",
+      "tools.call",
+      "ai.allowance"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "price",
+    "gates": "allOn",
+    "names": [
+      "tools.describe"
+    ],
+    "text": "tools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "price",
+    "gates": "sharingOff",
+    "names": [
+      "tools.describe"
+    ],
+    "text": "tools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "price",
+    "gates": "webOff",
+    "names": [
+      "tools.describe"
+    ],
+    "text": "tools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "price",
+    "gates": "allOff",
+    "names": [
+      "tools.describe"
+    ],
+    "text": "tools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "walletBalance",
+    "gates": "allOn",
+    "names": [
+      "wallet.balance",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "walletBalance",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.balance",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "walletBalance",
+    "gates": "webOff",
+    "names": [
+      "wallet.balance",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "walletBalance",
+    "gates": "allOff",
+    "names": [
+      "wallet.balance",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "chain.height",
+    "gates": "allOn",
+    "names": [
+      "chain.height",
+      "chain.inscription"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there."
+  },
+  {
+    "platform": "web",
+    "query": "chain.height",
+    "gates": "sharingOff",
+    "names": [
+      "chain.height",
+      "chain.inscription"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there."
+  },
+  {
+    "platform": "web",
+    "query": "chain.height",
+    "gates": "webOff",
+    "names": [
+      "chain.height",
+      "chain.inscription"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there."
+  },
+  {
+    "platform": "web",
+    "query": "chain.height",
+    "gates": "allOff",
+    "names": [
+      "chain.height",
+      "chain.inscription"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there."
+  },
+  {
+    "platform": "web",
+    "query": "inscription metadata",
+    "gates": "allOn",
+    "names": [
+      "chain.inscription",
+      "wallet.inscriptions",
+      "wallet.balance"
+    ],
+    "text": "chain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale."
+  },
+  {
+    "platform": "web",
+    "query": "inscription metadata",
+    "gates": "sharingOff",
+    "names": [
+      "chain.inscription",
+      "wallet.inscriptions",
+      "wallet.balance"
+    ],
+    "text": "chain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "inscription metadata",
+    "gates": "webOff",
+    "names": [
+      "chain.inscription",
+      "wallet.inscriptions",
+      "wallet.balance"
+    ],
+    "text": "chain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale."
+  },
+  {
+    "platform": "web",
+    "query": "inscription metadata",
+    "gates": "allOff",
+    "names": [
+      "chain.inscription",
+      "wallet.inscriptions",
+      "wallet.balance"
+    ],
+    "text": "chain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "migrate imported keys",
+    "gates": "allOn",
+    "names": [],
+    "text": "Nothing matched \"migrate imported keys\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "migrate imported keys",
+    "gates": "sharingOff",
+    "names": [],
+    "text": "Nothing matched \"migrate imported keys\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "migrate imported keys",
+    "gates": "webOff",
+    "names": [],
+    "text": "Nothing matched \"migrate imported keys\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "migrate imported keys",
+    "gates": "allOff",
+    "names": [],
+    "text": "Nothing matched \"migrate imported keys\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "xyzzy",
+    "gates": "allOn",
+    "names": [],
+    "text": "Nothing matched \"xyzzy\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "xyzzy",
+    "gates": "sharingOff",
+    "names": [],
+    "text": "Nothing matched \"xyzzy\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "xyzzy",
+    "gates": "webOff",
+    "names": [],
+    "text": "Nothing matched \"xyzzy\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "xyzzy",
+    "gates": "allOff",
+    "names": [],
+    "text": "Nothing matched \"xyzzy\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "credit",
+    "gates": "allOn",
+    "names": [
+      "ai.credit",
+      "tools.call"
+    ],
+    "text": "ai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result."
+  },
+  {
+    "platform": "web",
+    "query": "credit",
+    "gates": "sharingOff",
+    "names": [
+      "ai.credit",
+      "tools.call"
+    ],
+    "text": "ai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result."
+  },
+  {
+    "platform": "web",
+    "query": "credit",
+    "gates": "webOff",
+    "names": [
+      "ai.credit",
+      "tools.call"
+    ],
+    "text": "ai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "credit",
+    "gates": "allOff",
+    "names": [
+      "ai.credit",
+      "tools.call"
+    ],
+    "text": "ai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "tools",
+    "gates": "allOn",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "chain.inscription",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranke\n\n--- TRUNCATED ---\nThe answer was about 630 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "tools",
+    "gates": "sharingOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "chain.inscription",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranke\n\n--- TRUNCATED ---\nThe answer was about 630 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "tools",
+    "gates": "webOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "chain.inscription"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, or\n\n--- TRUNCATED ---\nThe answer was about 721 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "tools",
+    "gates": "allOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "chain.inscription"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, or\n\n--- TRUNCATED ---\nThe answer was about 721 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "spending limit",
+    "gates": "allOn",
+    "names": [
+      "ai.allowance",
+      "web.search",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call"
+    ],
+    "text": "ai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result."
+  },
+  {
+    "platform": "web",
+    "query": "spending limit",
+    "gates": "sharingOff",
+    "names": [
+      "ai.allowance",
+      "web.search",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call"
+    ],
+    "text": "ai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\n  // Off: the person hasn't turned on Share balances and assets.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result."
+  },
+  {
+    "platform": "web",
+    "query": "spending limit",
+    "gates": "webOff",
+    "names": [
+      "ai.allowance",
+      "web.search",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call"
+    ],
+    "text": "ai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "spending limit",
+    "gates": "allOff",
+    "names": [
+      "ai.allowance",
+      "web.search",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call"
+    ],
+    "text": "ai.allowance(): Promise<{ capSats: number | null, spentThisMonthSats: number }>\n  // The monthly allowance for paying the AI gateway without asking, and what this account spent this month. capSats is null when none is set.\n  // Off: the person hasn't turned on Share balances and assets.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "health check",
+    "gates": "allOn",
+    "names": [],
+    "text": "Nothing matched \"health check\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "health check",
+    "gates": "sharingOff",
+    "names": [],
+    "text": "Nothing matched \"health check\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "health check",
+    "gates": "webOff",
+    "names": [],
+    "text": "Nothing matched \"health check\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "health check",
+    "gates": "allOff",
+    "names": [],
+    "text": "Nothing matched \"health check\". Methods: wallet.settings, wallet.balance, wallet.assets, wallet.inscriptions, wallet.activity, wallet.tx, chain.inscription, chain.height, ai.credit, ai.allowance, web.search, web.read, tools.search, tools.describe, tools.call, tools.result"
+  },
+  {
+    "platform": "web",
+    "query": "send",
+    "gates": "allOn",
+    "names": [
+      "wallet.assets",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call",
+      "tools.describe"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "send",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.assets",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call",
+      "tools.describe"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "send",
+    "gates": "webOff",
+    "names": [
+      "wallet.assets",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call",
+      "tools.describe"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "send",
+    "gates": "allOff",
+    "names": [
+      "wallet.assets",
+      "ai.credit",
+      "chain.height",
+      "chain.inscription",
+      "tools.call",
+      "tools.describe"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nai.credit(): Promise<{ sats: number, pendingSats: number, minDepositSats?: number }>\n  // The assistant's last known prepaid credit on the AI gateway.\nchain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "how much money",
+    "gates": "allOn",
+    "names": [
+      "wallet.balance"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale."
+  },
+  {
+    "platform": "web",
+    "query": "how much money",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.balance"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "how much money",
+    "gates": "webOff",
+    "names": [
+      "wallet.balance"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale."
+  },
+  {
+    "platform": "web",
+    "query": "how much money",
+    "gates": "allOff",
+    "names": [
+      "wallet.balance"
+    ],
+    "text": "wallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets."
+  },
+  {
+    "platform": "web",
+    "query": "block_height",
+    "gates": "allOn",
+    "names": [
+      "chain.height",
+      "wallet.tx"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "block_height",
+    "gates": "sharingOff",
+    "names": [
+      "chain.height",
+      "wallet.tx"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "block_height",
+    "gates": "webOff",
+    "names": [
+      "chain.height",
+      "wallet.tx"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "block_height",
+    "gates": "allOff",
+    "names": [
+      "chain.height",
+      "wallet.tx"
+    ],
+    "text": "chain.height(): Promise<{ height: number }>\n  // The chain's current block height, from the 1Sat indexer.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "wallet.tx",
+    "gates": "allOn",
+    "names": [
+      "wallet.tx",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys."
+  },
+  {
+    "platform": "web",
+    "query": "wallet.tx",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys."
+  },
+  {
+    "platform": "web",
+    "query": "wallet.tx",
+    "gates": "webOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys."
+  },
+  {
+    "platform": "web",
+    "query": "wallet.tx",
+    "gates": "allOff",
+    "names": [
+      "wallet.tx",
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings"
+    ],
+    "text": "wallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys."
+  },
+  {
+    "platform": "web",
+    "query": "Wallet",
+    "gates": "allOn",
+    "names": [
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "Wallet",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "Wallet",
+    "gates": "webOff",
+    "names": [
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "Wallet",
+    "gates": "allOff",
+    "names": [
+      "wallet.activity",
+      "wallet.assets",
+      "wallet.balance",
+      "wallet.inscriptions",
+      "wallet.settings",
+      "wallet.tx"
+    ],
+    "text": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>\n  // This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.balance(): Promise<{ sats: number, current: boolean }>\n  // This account's cached BSV balance in sats. current is false when the snapshot is stale.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.settings(): Promise<{ network, account, assistant: { provider, model, host }, sharing: { balancesAndAssets, inscriptions }, hosts: { storage, indexer, content, messageBox, aiGateway }, app: { version, build } }>\n  // This app's settings for the open account. Never holds keys, recovery phrases or API keys.\nwallet.tx(txid: string): Promise<{ found: boolean, status?, blockHeight?, blockHash?, timestamp?, statusError?, outputsError?, outputs?: { vout, sats, address?, yours?: string }[], outputCount? }>\n  // Looks up indexed transaction outputs and ARC broadcast status independently. yours names the account address an output pays, when sharing is on."
+  },
+  {
+    "platform": "web",
+    "query": "news",
+    "gates": "allOn",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee."
+  },
+  {
+    "platform": "web",
+    "query": "news",
+    "gates": "sharingOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searches the web and answers ranked results, each with its title, URL and a snippet (limit 1 to 20, default 5). Paid: about $0.001 plus the gateway's fee."
+  },
+  {
+    "platform": "web",
+    "query": "news",
+    "gates": "webOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searche\n\n--- TRUNCATED ---\nThe answer was about 655 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "news",
+    "gates": "allOff",
+    "names": [
+      "tools.call",
+      "tools.describe",
+      "tools.result",
+      "tools.search",
+      "web.search"
+    ],
+    "text": "tools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.result(requestId: string): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // The answer of a tools.call that was still working (pending), by its requestId. Free: the call was charged when it ran.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nweb.search(query: string, { limit?: number }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Searche\n\n--- TRUNCATED ---\nThe answer was about 655 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "read a page",
+    "gates": "allOn",
+    "names": [
+      "web.read",
+      "tools.call",
+      "wallet.inscriptions",
+      "tools.describe"
+    ],
+    "text": "web.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "read a page",
+    "gates": "sharingOff",
+    "names": [
+      "web.read",
+      "tools.call",
+      "wallet.inscriptions",
+      "tools.describe"
+    ],
+    "text": "web.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer."
+  },
+  {
+    "platform": "web",
+    "query": "read a page",
+    "gates": "webOff",
+    "names": [
+      "web.read",
+      "tools.call",
+      "wallet.inscriptions",
+      "tools.describe"
+    ],
+    "text": "web.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "read a page",
+    "gates": "allOff",
+    "names": [
+      "web.read",
+      "tools.call",
+      "wallet.inscriptions",
+      "tools.describe"
+    ],
+    "text": "web.read(url: string, { javascript?: boolean }): Promise<{ status: number, chargedSats?: number, data: any }>\n  // Reads one public web page or PDF as clean Markdown text. javascript: true runs the page's scripts first, for pages that load their content that way (costs more). Paid: about $0.001 a page, $0.005 with javascript, plus the gateway's fee.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\ntools.describe(id: string): Promise<{ id, name, does?, method, params, onlyTheseParams?, paramsNote?, example?, costUsd?, costNote?, answersLater?, exampleAnswer?: any }>\n  // One web tool as tools.search lists it, plus exampleAnswer: the shape its answer's data has. Free. Read it before writing code that picks fields out of a tool's answer.\n  // Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  {
+    "platform": "web",
+    "query": "ordinals tokens",
+    "gates": "allOn",
+    "names": [
+      "wallet.assets",
+      "wallet.inscriptions",
+      "chain.inscription",
+      "tools.call",
+      "tools.search",
+      "wallet.activity"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nwallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, \n\n--- TRUNCATED ---\nThe answer was about 636 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "ordinals tokens",
+    "gates": "sharingOff",
+    "names": [
+      "wallet.assets",
+      "wallet.inscriptions",
+      "chain.inscription",
+      "tools.call",
+      "tools.search",
+      "wallet.activity"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\nwallet.activity({ limit?\n\n--- TRUNCATED ---\nThe answer was about 684 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "ordinals tokens",
+    "gates": "webOff",
+    "names": [
+      "wallet.assets",
+      "wallet.inscriptions",
+      "chain.inscription",
+      "tools.call",
+      "tools.search"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, default), example is a working set of params. Free.\n  // Off: web tools work only when the assistant runs on the AI gateway.\nwallet.a\n\n--- TRUNCATED ---\nThe answer was about 672 tokens (limit 600). Return less: filter in your code."
+  },
+  {
+    "platform": "web",
+    "query": "ordinals tokens",
+    "gates": "allOff",
+    "names": [
+      "wallet.assets",
+      "wallet.inscriptions",
+      "chain.inscription",
+      "tools.call",
+      "tools.search"
+    ],
+    "text": "wallet.assets({ kind: \"ordinal\" | \"token\" | \"1color\", offset?: number }): Promise<{ assets: { id, outpoint?, name?, contentType?, amount?, symbol?, listed? }[], total: number, nextOffset?: number }>\n  // This account's ordinals or tokens, 25 at a time. An ordinal's id is what send_ordinal takes; a token's id is what send_token takes.\n  // Off: the person hasn't turned on Share balances and assets.\nwallet.inscriptions({ contentTypePrefix?: string, offset?: number }): Promise<{ inscriptions: { outpoint, contentType?, name? }[], total: number, nextOffset?: number }>\n  // Inscriptions this account holds, by origin outpoint, 25 at a time, for pages that show or reference them.\n  // Off: the person hasn't turned on Share balances and assets.\nchain.inscription(outpoint: string, { latest?: boolean }): Promise<{ contentType, contentLength, sequence, outpoint?, origin?, map? }>\n  // An inscription's public metadata. latest follows it to its newest version. { found: false } when nothing is inscribed there.\ntools.call(id: string, params?: object, { maxCostUsd?: number }): Promise<{ status: number, chargedSats?: number, requestId?: string, data?: any, pending?: boolean, truncated?: boolean }>\n  // Runs a catalog tool with params named exactly as its params list (start from its example). The method comes from the catalog. Params that are missing, unknown or outside their choices are refused before anything is paid, with the right ones. maxCostUsd (0.001 to 5, default 0.10) caps what one call may cost; raise it only for a tool whose costUsd is above 0.10. Paid from the AI credit at the tool's cost plus the gateway's fee; a call that finds nothing costs nothing. An error answer throws with its status and charge. pending means it is still working: read it later with tools.result.\n  // Off: web tools work only when the assistant runs on the AI gateway.\ntools.search(query: string, { limit?: number }): Promise<{ results: { id, name, does?, method: \"GET\" | \"POST\", params: { [name]: string }, onlyTheseParams?, paramsNote?, example?: object, costUsd?, costNote?, answersLater? }[], more?: number }>\n  // Searches a catalog of thousands of web tools (maps places and reviews, business listings, public social profiles, ads libraries, crawling, SEO data, browser agents) for ones that do a job. Each result says how to call it: params describes each parameter (type, required, choices, def\n\n--- TRUNCATED ---\nThe answer was about 721 tokens (limit 600). Return less: filter in your code."
+  }
+]

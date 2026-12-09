@@ -1,0 +1,56 @@
+{
+  "about": "Code Mode's limits, as the app's CodeModeSandbox, CodeModeTruncate, CodeModeCatalog, CodeModeWeb and AgentReadSurface hold them.",
+  "sandbox": {
+    "timeoutSeconds": 20,
+    "timeoutCounts": "the code's own running time: the clock pauses while a method call is in flight",
+    "maxCodeBytes": 16000,
+    "maxCalls": 25,
+    "maxRequestBytes": 32768,
+    "maxResultBytes": 131072,
+    "maxAnswerBytes": 262144,
+    "maxDepth": 32,
+    "maxLogLines": 100,
+    "maxLogLineChars": 500,
+    "maxErrorPacketChars": 2001,
+    "maxReplyErrorBytes": 2000,
+    "csp": "default-src 'none'; connect-src 'none'; script-src 'unsafe-eval'; worker-src blob:; base-uri 'none'; form-action 'none'"
+  },
+  "truncate": {
+    "maxChars": 24000,
+    "runTextExtraChars": 4000,
+    "marker": "--- TRUNCATED ---",
+    "maxDepth": 8,
+    "stringCaps": [2000, 500, 160, 60],
+    "arrayCaps": [200, 50, 20, 8, 3, 1]
+  },
+  "search": {
+    "limit": 6,
+    "maxChars": 2400,
+    "emptyQueryMaxChars": 7200,
+    "webResults": 6,
+    "weights": { "name": 12, "keywords": 8, "doc": 5 },
+    "offNote": " Off: the person hasn't turned on Share balances and assets.",
+    "webOffNote": " Off: web tools work only when the assistant runs on the AI gateway."
+  },
+  "reads": {
+    "pageSize": 25,
+    "activityLimit": 50,
+    "txOutputLimit": 25,
+    "mapValueChars": 200,
+    "mapKeys": 30,
+    "maxName": 80,
+    "lookupTimeoutSeconds": 10
+  },
+  "web": {
+    "maxSearchResults": 50,
+    "maxWebResults": 20,
+    "maxCostUsd": { "min": 0.001, "max": 5, "default": 0.1 },
+    "searchTool": "perplexity.web.search.fast",
+    "readTool": "linkup.web.fetch",
+    "noteChars": 160
+  },
+  "inscription": {
+    "softLimitBytes": 100000,
+    "maxBytes": 900000
+  }
+}
