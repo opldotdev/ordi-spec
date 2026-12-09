@@ -26,3 +26,7 @@ test("web lists no app-only method", () => {
   }
   expect(methodsFor("ios").length).toBe(catalog.methods.length);
 });
+
+test("a query of only a zero-width space lists every method, as Foundation trims it", () => {
+  expect(searchCatalog("​", () => true, "ios")).toBe(searchCatalog("", () => true, "ios"));
+});

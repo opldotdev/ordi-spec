@@ -127,4 +127,11 @@ final class OrdiSpecTests: XCTestCase {
         XCTAssertFalse(OrdiSpec.toolDescription(run, platform: .web).contains("wallet.diagnose"))
         XCTAssertFalse(OrdiSpec.toolDescription(run, platform: .web).contains("{{"))
     }
+
+    func test_aQuoteNeedsAPlainDecimalRate() {
+        XCTAssertNil(OrdiMoney.Quote(usdPerBSV: "12oops", fetchedAt: .now))
+        XCTAssertNil(OrdiMoney.Quote(usdPerBSV: "0", fetchedAt: .now))
+        XCTAssertNil(OrdiMoney.Quote(usdPerBSV: "-1", fetchedAt: .now))
+        XCTAssertNotNil(OrdiMoney.Quote(usdPerBSV: "52.31", fetchedAt: .now))
+    }
 }

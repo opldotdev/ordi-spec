@@ -112,9 +112,11 @@ function isWhole(d: Dec): boolean {
 /** Plain decimal text, no exponent, no trailing zeros. */
 function format(d: Dec): string {
   const { n, scale } = normalize(d);
-  if (scale === 0) return n.toString();
-  const digits = n.toString().padStart(scale + 1, "0");
-  return `${digits.slice(0, -scale)}.${digits.slice(-scale)}`;
+  const sign = n < 0n ? "-" : "";
+  const magnitude = n < 0n ? -n : n;
+  if (scale === 0) return sign + magnitude.toString();
+  const digits = magnitude.toString().padStart(scale + 1, "0");
+  return `${sign}${digits.slice(0, -scale)}.${digits.slice(-scale)}`;
 }
 
 const group = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");

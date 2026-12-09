@@ -49,3 +49,9 @@ describe("money", () => {
     expect(convert("9007199254740993", "sats", "52.31").sats).toBe(9007199254740993n);
   });
 });
+
+test("exact helpers keep the sign of a negative amount", async () => {
+  const { satsToBsv, satsToUsd } = await import("../src");
+  expect(satsToBsv(-1n)).toBe("-0.00000001");
+  expect(satsToUsd(-1n, "50")).toBe("-0.0000005");
+});

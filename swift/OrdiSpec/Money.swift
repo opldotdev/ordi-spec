@@ -49,7 +49,8 @@ public enum OrdiMoney {
 
         /// A quote from a positive decimal rate string; nil for anything else.
         public init?(usdPerBSV text: String, fetchedAt: Date) {
-            guard let rate = Decimal(string: text, locale: OrdiMoney.posix), rate > 0 else { return nil }
+            // Digits with an optional fraction and nothing else: Foundation would read "12oops" as 12.
+            guard OrdiMoney.isPlainDecimal(text), let rate = Decimal(string: text, locale: OrdiMoney.posix), rate > 0 else { return nil }
             self.usdPerBSV = rate
             self.fetchedAt = fetchedAt
         }
@@ -57,6 +58,13 @@ public enum OrdiMoney {
         public func isStale(now: Date) -> Bool {
             now.timeIntervalSince(fetchedAt) > OrdiSpec.money.staleAfterSeconds
         }
+    }
+
+    /// Digits, optionally a point and more digits; nothing else.
+    static func isPlainDecimal(_ text: String) -> Bool {
+        let parts = text.split(separator: ".", omittingEmptySubsequences: false)
+        return (1...2).contains(parts.count)
+            && parts.allSatisfy { !$0.isEmpty && $0.utf8.allSatisfy { (0x30...0x39).contains($0) } }
     }
 
     public enum Unit: String, CaseIterable, Sendable {

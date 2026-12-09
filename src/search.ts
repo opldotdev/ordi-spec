@@ -16,7 +16,8 @@ const isLowercase = (c: string) => c !== c.toUpperCase() && c === c.toLowerCase(
 const isUppercase = (c: string) => c !== c.toLowerCase() && c === c.toUpperCase();
 const isNumber = (c: string) => /^\p{N}/u.test(c);
 const isLetter = (c: string) => /^\p{Alphabetic}/u.test(c);
-const trimAll = (t: string) => t.replace(/^\p{White_Space}+|\p{White_Space}+$/gu, "");
+// Foundation's whitespacesAndNewlines also holds U+200B.
+const trimAll = (t: string) => t.replace(/^[\p{White_Space}\u200B]+|[\p{White_Space}\u200B]+$/gu, "");
 const trimSpaces = (t: string) => t.replace(/^[\t\p{Zs}]+|[\t\p{Zs}]+$/gu, "");
 
 function normalized(text: string): string {
