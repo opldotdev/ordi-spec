@@ -70,3 +70,7 @@ Add the package by tag (`from: "1.0.0"`) and import `OrdiSpec`:
 5. Tag a new version and move each side to it.
 
 `scripts/vectors-web.ts` rewrites the web search vectors from this package. iOS vectors come only from the app.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
