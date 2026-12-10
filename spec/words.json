@@ -69,7 +69,8 @@
       "tools.call": "the web",
       "tools.result": "the web",
       "web.search": "the web",
-      "web.read": "a web page"
+      "web.read": "a web page",
+      "web.saved": "saved web answers"
     },
     "liveLines": {
       "about": "While a code run works, one line per method call it makes (plan section 11).",

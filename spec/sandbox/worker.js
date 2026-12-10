@@ -80,23 +80,31 @@
     }
     finish("E" + message);
   };
+  const waiting = Object.create(null);
+  let waitHead = 0;
+  let waitTail = 0;
+  let inFlight = 0;
+  // Calls past the in-flight limit wait their turn; every call is still made.
+  const dispatch = (entry) => {
+    const id = ++calls;
+    inFlight++;
+    pending[id] = { resolve: entry.resolve, reject: entry.reject };
+    send('Q{"method":' + stringify(entry.method) + ',"id":' + id + ',"args":' + entry.payload + "}");
+  };
   const call = (method, args) => {
     if (ended) return reject(new ErrorType("This code run has ended."));
     let payload;
     try {
-      if (calls >= __ORDI_MAX_CALLS__) throw new ErrorType("This run exceeded its __ORDI_MAX_CALLS__ calls. Make fewer.");
       payload = boundedJSON(args, __ORDI_MAX_REQUEST_BYTES__ - 256);
-      if (calls >= __ORDI_MAX_CALLS__) throw new ErrorType("This run exceeded its __ORDI_MAX_CALLS__ calls. Make fewer.");
     } catch (error) {
       fail(error);
       return reject(error);
     }
     if (ended) return reject(new ErrorType("This code run has ended."));
-    const id = ++calls;
-    const packet = 'Q{"method":' + stringify(method) + ',"id":' + id + ',"args":' + payload + "}";
     return new PromiseType((resolve, reject) => {
-      pending[id] = { resolve, reject };
-      send(packet);
+      const entry = { method, payload, resolve, reject };
+      if (inFlight < __ORDI_MAX_IN_FLIGHT__) dispatch(entry);
+      else waiting[waitTail++] = entry;
     });
   };
   __ORDI_BINDINGS__
@@ -157,6 +165,12 @@
     const { id, answer, error } = event.data;
     const call = pending[id];
     delete pending[id];
+    inFlight--;
+    if (waitHead < waitTail) {
+      const next = waiting[waitHead];
+      delete waiting[waitHead++];
+      dispatch(next);
+    }
     if (error !== null) {
       call.reject(new ErrorType(error));
     } else {

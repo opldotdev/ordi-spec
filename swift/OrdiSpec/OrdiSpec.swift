@@ -151,12 +151,12 @@ public enum OrdiSpec {
         public struct Sandbox: Decodable, Sendable {
             public let timeoutSeconds: Int
             public let maxCodeBytes: Int
-            public let maxCalls: Int
             public let maxRequestBytes: Int
             public let maxResultBytes: Int
             public let maxAnswerBytes: Int
             public let maxDepth: Int
             public let maxLogLines: Int
+            public let maxInFlight: Int
             public let maxLogLineChars: Int
             public let maxErrorPacketChars: Int
             public let maxReplyErrorBytes: Int
@@ -184,7 +184,6 @@ public enum OrdiSpec {
 
         public struct Reads: Decodable, Sendable {
             public let pageSize: Int
-            public let activityLimit: Int
             public let txOutputLimit: Int
             public let mapValueChars: Int
             public let mapKeys: Int

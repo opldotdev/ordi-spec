@@ -22,8 +22,8 @@ export function workerScript(platform: Platform): string {
   const values: Record<string, string> = {
     __ORDI_MAX_RESULT_BYTES__: String(s.maxResultBytes),
     __ORDI_MAX_DEPTH__: String(s.maxDepth),
-    __ORDI_MAX_CALLS__: String(s.maxCalls),
     __ORDI_MAX_REQUEST_BYTES__: String(s.maxRequestBytes),
+    __ORDI_MAX_IN_FLIGHT__: String(s.maxInFlight),
     __ORDI_MAX_LOG_LINES__: String(s.maxLogLines),
     __ORDI_MAX_LOG_LINE_CHARS__: String(s.maxLogLineChars),
     __ORDI_BINDINGS__: bindings(platform),

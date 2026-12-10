@@ -100,7 +100,7 @@
     {
       "name": "wallet.activity",
       "signature": "wallet.activity({ limit?: number, unconfirmedOnly?: boolean }): Promise<{ rows: { txid, sats, incoming, status, inMempool, date, minedAt?, counterparty?, destination?, app? }[], total: number }>",
-      "doc": "This account's history, newest first, at most 50 rows. status is confirmed, unconfirmed or failed.",
+      "doc": "This account's history, newest first, 20 by default. status is confirmed, unconfirmed or failed.",
       "keywords": [
         "history",
         "transactions",
@@ -338,6 +338,26 @@
       ],
       "gate": "webTools",
       "paid": true,
+      "platforms": [
+        "ios",
+        "web"
+      ]
+    },
+    {
+      "name": "web.saved",
+      "signature": "web.saved({ skip?: number }): Promise<{ results: { endpoint, params, answer, chargedSats?, savedAt }[], next?: number }>",
+      "doc": "Every paid web answer this chat already got (web.search, web.read, tools.call), saved the moment it came back, including those of runs that failed or were stopped. Free. Oldest first; when they don't all fit, the newest come back and next is the skip that reads older ones. Calling a paid tool again with the same params also answers from here for free, marked saved: true.",
+      "keywords": [
+        "saved",
+        "earlier",
+        "previous",
+        "already",
+        "paid",
+        "again",
+        "cache"
+      ],
+      "gate": "webTools",
+      "paid": false,
       "platforms": [
         "ios",
         "web"
