@@ -156,6 +156,7 @@ public enum OrdiSpec {
             public let maxAnswerBytes: Int
             public let maxDepth: Int
             public let maxLogLines: Int
+            public let maxInFlight: Int
             public let maxLogLineChars: Int
             public let maxErrorPacketChars: Int
             public let maxReplyErrorBytes: Int

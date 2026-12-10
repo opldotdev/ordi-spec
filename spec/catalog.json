@@ -345,8 +345,8 @@
     },
     {
       "name": "web.saved",
-      "signature": "web.saved(): Promise<{ results: { endpoint, params, answer, chargedSats?, savedAt }[] }>",
-      "doc": "Every paid web answer this chat already got (web.search, web.read, tools.call), saved the moment it came back, including those of runs that failed or were stopped. Free. Calling a paid tool again with the same params also answers from here for free, marked saved: true.",
+      "signature": "web.saved({ skip?: number }): Promise<{ results: { endpoint, params, answer, chargedSats?, savedAt }[], next?: number }>",
+      "doc": "Every paid web answer this chat already got (web.search, web.read, tools.call), saved the moment it came back, including those of runs that failed or were stopped. Free. Oldest first; when they don't all fit, the newest come back and next is the skip that reads older ones. Calling a paid tool again with the same params also answers from here for free, marked saved: true.",
       "keywords": [
         "saved",
         "earlier",

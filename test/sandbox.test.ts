@@ -66,6 +66,13 @@ describe("sandbox worker", () => {
     }
   });
 
+  test("many calls at once all run, a few at a time", async () => {
+    let calls = 0;
+    const packet = await run(`async () => (await Promise.all(Array.from({ length: 100 }, () => chain.height()))).length`, () => { calls++; return { height: 1 }; });
+    expect(packet).toBe('R{"result":100,"logs":[]}');
+    expect(calls).toBe(100);
+  });
+
   test("a run makes as many calls as it needs", async () => {
     let calls = 0;
     const packet = await run(`async () => { for (let i = 0; i < 40; i++) await chain.height(); return "done"; }`, () => { calls++; return { height: 1 }; });

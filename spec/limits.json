@@ -9,6 +9,8 @@
     "maxAnswerBytes": 262144,
     "maxDepth": 32,
     "maxLogLines": 100,
+    "maxInFlight": 16,
+    "maxInFlightMeans": "calls handed to the host at once; more wait their turn in the worker, every call is still made",
     "maxLogLineChars": 500,
     "maxErrorPacketChars": 2001,
     "maxReplyErrorBytes": 2000,
