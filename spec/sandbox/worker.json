@@ -3,14 +3,13 @@
   "placeholders": {
     "__ORDI_MAX_RESULT_BYTES__": "sandbox.maxResultBytes",
     "__ORDI_MAX_DEPTH__": "sandbox.maxDepth",
-    "__ORDI_MAX_CALLS__": "sandbox.maxCalls",
     "__ORDI_MAX_REQUEST_BYTES__": "sandbox.maxRequestBytes",
     "__ORDI_MAX_LOG_LINES__": "sandbox.maxLogLines",
     "__ORDI_MAX_LOG_LINE_CHARS__": "sandbox.maxLogLineChars",
     "__ORDI_BINDINGS__": "bindings: for each namespace in catalog order, lock(globalThis, \"<ns>\", Object.freeze({ <method>: (...args) => call(\"<ns>.<method>\", args), ... })); one per line"
   },
   "digests": {
-    "ios": "3e8e3302946bace719f42eb9e5306ff7e78de96edaba959154021feff937a815",
-    "web": "dbfd454bef90a7d60d8bb930a9b0efd5479de8c50de465f90959e299f560cb4b"
+    "ios": "3a6ecd5dc05161634f770c2d088b4482c708a3fab551ee3e65dd94e54c1b549e",
+    "web": "4cca96fa72b77015c61f1b85058e4e0addbd1c9e5086bd35e45a0474e4fff5ef"
   }
 }

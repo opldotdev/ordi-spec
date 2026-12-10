@@ -66,9 +66,11 @@ describe("sandbox worker", () => {
     }
   });
 
-  test("calls are capped", async () => {
-    const packet = await run(`async () => { for (let i = 0; i < ${limits.sandbox.maxCalls + 1}; i++) await chain.height(); }`, () => ({ height: 1 }));
-    expect(packet).toBe(`EThis run exceeded its ${limits.sandbox.maxCalls} calls. Make fewer.`);
+  test("a run makes as many calls as it needs", async () => {
+    let calls = 0;
+    const packet = await run(`async () => { for (let i = 0; i < 40; i++) await chain.height(); return "done"; }`, () => { calls++; return { height: 1 }; });
+    expect(packet).toBe('R{"result":"done","logs":[]}');
+    expect(calls).toBe(40);
   });
 
   test("an app-only method is not bound on the web", async () => {

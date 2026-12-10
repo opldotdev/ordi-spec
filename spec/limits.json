@@ -4,7 +4,6 @@
     "timeoutSeconds": 20,
     "timeoutCounts": "the code's own running time: the clock pauses while a method call is in flight",
     "maxCodeBytes": 16000,
-    "maxCalls": 25,
     "maxRequestBytes": 32768,
     "maxResultBytes": 131072,
     "maxAnswerBytes": 262144,
@@ -34,7 +33,6 @@
   },
   "reads": {
     "pageSize": 25,
-    "activityLimit": 50,
     "txOutputLimit": 25,
     "mapValueChars": 200,
     "mapKeys": 30,

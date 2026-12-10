@@ -27,10 +27,9 @@ final class OrdiSpecTests: XCTestCase {
     ]
 
     func test_everyFileLoads() {
-        XCTAssertEqual(OrdiSpec.catalog.methods.count, 19)
-        XCTAssertEqual(OrdiSpec.catalog.methods(for: .web).count, 16)
+        XCTAssertEqual(OrdiSpec.catalog.methods.count, 20)
+        XCTAssertEqual(OrdiSpec.catalog.methods(for: .web).count, 17)
         XCTAssertEqual(OrdiSpec.tools.order, OrdiSpec.tools.tools.map(\.name))
-        XCTAssertEqual(OrdiSpec.limits.sandbox.maxCalls, 25)
         XCTAssertEqual(OrdiSpec.consent["limit"]?["defaultSats"]?.number, 10_000_000)
         XCTAssertEqual(OrdiSpec.words["empty"]?["title"]?.string, "What can Ordi do for you?")
     }

@@ -84,9 +84,7 @@
     if (ended) return reject(new ErrorType("This code run has ended."));
     let payload;
     try {
-      if (calls >= __ORDI_MAX_CALLS__) throw new ErrorType("This run exceeded its __ORDI_MAX_CALLS__ calls. Make fewer.");
       payload = boundedJSON(args, __ORDI_MAX_REQUEST_BYTES__ - 256);
-      if (calls >= __ORDI_MAX_CALLS__) throw new ErrorType("This run exceeded its __ORDI_MAX_CALLS__ calls. Make fewer.");
     } catch (error) {
       fail(error);
       return reject(error);
